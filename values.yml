@@ -1,0 +1,44 @@
+alertmanager:
+  enabled: false
+
+prometheus:
+  prometheusSpec:
+    replicas: 2
+    retention: 1h
+
+    storageSpec:
+      volumeClaimTemplate:
+        spec:
+          accessModes: ["ReadWriteOnce"]
+          resources:
+            requests:
+              storage: 10Gi
+
+    # sidecar config
+    thanos:
+      image: quay.io/thanos/thanos:v0.40.1
+      objectStorageConfig:
+        existingSecret:
+          name: thanos-objstore-config
+          key: objstore.yml
+
+  thanosService:
+    enabled: true
+    annotations: {}
+    labels: {}
+    portName: grpc
+    port: 10901
+    targetPort: "grpc"
+    type: ClusterIP
+
+  thanosServiceMonitor:
+    enabled: true
+
+grafana:
+  enabled: true
+  replicas: 1
+  adminPassword: "nothing2see"
+
+  sidecar:
+    datasources:
+      defaultDatasourceEnabled: false

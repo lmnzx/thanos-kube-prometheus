@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(kubectl get pods:*)",
+      "Bash(kubectl describe:*)",
+      "Bash(kubectl logs:*)",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "Bash(kubectl get secret:*)",
+      "Bash(kubectl get:*)",
+      "Bash(helm show values:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
